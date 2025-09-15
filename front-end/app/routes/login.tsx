@@ -3,6 +3,7 @@ import type { Route } from "./+types/login";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
+import { useAuth } from "~/AuthContext";
 
 interface LoginData {
   email: string;
@@ -18,6 +19,7 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Login() {
   const navigate = useNavigate();
+  const {authLogin} = useAuth();
 
   useEffect(() => {
     isLoggedIn().then((res) => {
@@ -55,6 +57,7 @@ export default function Login() {
     if(res.status === 200 && res.data) {
       setAuthToken(res.data.access_token);
       setFormData({email: '', password: ''});
+      authLogin(true);
       toast.success('Logged in successfully');
 
       setTimeout(() => {

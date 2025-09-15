@@ -7,31 +7,26 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [role, setRole] = useState<string | null>(null);
-  const {isLogged} = useAuth();
+  const {isLogged, authLogin, authLogout} = useAuth();
 
   useEffect(() => {
     const checkAuth = () => {
         setRole(localStorage.getItem("role"));
         isLoggedIn().then((res) => {
-            setIsLogged(res);
+          authLogin(res);
         });
     };
     
     checkAuth();
       // Listen for changes from other tabs/components
-    window.addEventListener("storage", checkAuth);
-
-    return () => {
-        window.removeEventListener("storage", checkAuth);
-    };
-
-  }, []);
+  }, [isLogged]);
 
   const logout = async () => {
     const res = await logOut();
     if(res.status === 200) {
       setAuthToken('');
       navigate('/login');
+      authLogout();
     }
   };
   return (

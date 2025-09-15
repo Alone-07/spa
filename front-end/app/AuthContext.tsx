@@ -9,7 +9,7 @@ type User = {
 
 type AuthContextType = {
   user: User | null;
-  authLogin : (userData: User, token: string) => void;
+  authLogin : (logged: boolean) => void;
   authLogout : () => void;
   isLogged: boolean;
 };
@@ -29,20 +29,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const authLogin = (userData: User, token: string) => {
-    localStorage.setItem("authToken", token);
-    localStorage.setItem("user", JSON.stringify(userData));
-    setUser(userData);
+  const authLogin = (logged: boolean) => {
+    // localStorage.setItem("authToken", token);
+    // localStorage.setItem("user", JSON.stringify(userData));
+    setIsLogged(logged);
   };
 
   const authLogout = () => {
     localStorage.removeItem("authToken");
-    localStorage.removeItem("user");
-    setUser(null);
+    // localStorage.removeItem("user");
+    setIsLogged(false);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, authLogin, authLogout, isLogged}}>
       {children}
     </AuthContext.Provider>
   );
