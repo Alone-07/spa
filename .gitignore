@@ -1,0 +1,55 @@
+# --- Global ignores ---
+node_modules/
+.env
+.env.* 
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Laravel (api/) ---
+/api/vendor/
+/api/node_modules/
+api/.env
+api/.env.* 
+api/storage/*.key
+api/storage/app/public/*
+api/storage/framework/cache/*
+api/storage/framework/sessions/*
+api/storage/framework/views/*
+api/storage/logs/*
+api/public/storage
+
+# Laravel IDE helper files (if using barryvdh/laravel-ide-helper)
+api/_ide_helper.php
+api/_ide_helper_models.php
+api/.phpstorm.meta.php
+
+# Laravel Telescope
+api/storage/telescope
+
+# Laravel Vapor
+.api/vapor.yml
+
+# --- React (frontend/) ---
+/frontend/node_modules/
+/frontend/.env
+/frontend/.env.* 
+/frontend/build/
+/frontend/dist/
+/frontend/.next/
+/frontend/out/
+/frontend/.cache/
+/frontend/.parcel-cache/
+/frontend/.turbo/
+/frontend/coverage/
+
+# Optional: ignore local editor config files
+*.swp
+*.swo
+*.idea/
+.vscode/
+
+/sleek-beauty-hub
+/spa_react_full
